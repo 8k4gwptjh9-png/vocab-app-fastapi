@@ -124,7 +124,7 @@ flowchart TD
 ## ■ セットアップ方法
 
 ```Bash
-git clone <リポジトリURL>
+git clone <https://github.com/8k4gwptjh9-png/vocab-app-fastapi.git>
 cd vocab_app
 
 python -m venv venv
