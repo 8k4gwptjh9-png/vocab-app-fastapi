@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>英単語アプリ</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+
+        .word {
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .word:hover {
+            background-color: yellow;
+        }
+
+        .selected {
+            background-color: orange;
+        }
+
+        #sentence {
+            margin: 20px 0;
+            font-size: 18px;
+        }
+        #meaning {
+             font-weight: bold;
+             color: #333;
+             margin-top: 5px;
+        }
+
+        #selectedWord {
+             font-weight: bold;
+             color: #007BFF;
+        }   
+
+        .word {
+             padding: 3px 5px;
+             border-radius: 5px;
+        }
+
+.word:hover {
+    background-color: #ffe066;
+}
+
+.selected {
+    background-color: #ff9f1c;
+    color: white;
+}
+
+#reviewArea {
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+#reviewWord {
+    font-weight: bold;
+}
+
+#reviewButtons button {
+    margin: 5px;
+    padding: 8px;
+}
+    </style>
+</head>
+<body>
+
+<h2>探索モード</h2>
+
+<select id="level">
+    <option value="easy">かんたん</option>
+    <option value="normal">ふつう</option>
+    <option value="hard">むずかしい</option>
+</select>
+
+<button onclick="getSentence()">英文を生成</button>
+
+<div id="sentence"></div>
+<p id="translation"></p>
+
+<p>選択単語: <span id="selectedWord">なし</span></p>
+
+<p>意味: <span id="meaning">---</span></p>
+
+<button onclick="saveWord()">保存</button>
+
+<script src="/static/script.js"></script>
+
+<hr>
+
+<h2>復習モード</h2>
+
+<button onclick="startReview()">復習スタート</button>
+
+<p id="reviewStatus"></p>
+
+<div id="reviewArea" style="display:none; margin-top:20px;">
+
+    <p id="reviewWord" style="font-size:24px;"></p>
+
+    <button onclick="showAnswer()">答えを見る</button>
+
+    <p id="reviewMeaning" style="display:none;"></p>
+
+    <div id="reviewButtons" style="display:none;">
+        <button onclick="submitReview(0)">0 😵</button>
+        <button onclick="submitReview(1)">1 😓</button>
+        <button onclick="submitReview(3)">3 😐</button>
+        <button onclick="submitReview(5)">5 😊</button>
+    </div>
+
+</div>
+
+</body>
+</html>
+
+<hr>
+
+<h2>辞書モード</h2>
+
+<button onclick="loadWords()">一覧表示</button>
+
+<div id="wordList"></div>
